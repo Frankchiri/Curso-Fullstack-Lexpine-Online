@@ -1,0 +1,23 @@
+p {
+    color: red;
+    font-family: "Montserrat";
+    font-size: 15px;
+    font-weight: 400;
+    font-style: normal;
+    text-align: justify;
+    text-decoration: underline;
+    line-height: normal;
+    letter-spacing: 1.5px;
+    text-transform: normal;
+}
+
+span{
+    text-decoration: line-through;
+    color: brown;
+}
+
+a{
+    text-decoration: none;
+}
+
+

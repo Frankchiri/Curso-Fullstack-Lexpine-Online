@@ -1,0 +1,16 @@
+Hay 3 formas de seleccionar elementos para darles estilos con CSS::after
+1. Tipos de Etiquetas: Colocas un tipo de etiqueta y las propiedades asignadas afectan a todas las etiquetas del html
+2. Clases: Identificador que se le puede dar a varios elementos o etiquetas para clasificarlas dentro de un grupo (clase) que luego se le pueden asignar estilos a todos bajo un mismo bloque.
+3. ID: Identificador único que se le dá a cada elemento con el que se le dá estilo únicamente al elemento nombrado.
+
+p{
+    color: red;
+}
+
+.faltante   {
+    color: red;
+}
+
+#ingrediente-secreto {
+    color: brown;
+}
