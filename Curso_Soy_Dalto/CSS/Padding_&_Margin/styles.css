@@ -1,0 +1,30 @@
+.Formulario{
+    background-color: red;
+    padding: 5% 2%;
+    width: 90%;
+    height: 100px;
+}
+
+.Formulario_input{
+    padding: 5px;
+    width: 90%;
+    background: brown;
+    color: black;
+    margin: 2px;
+}
+
+.Formulario_submit{
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background-color: brown;
+    width: 50%;
+}
+
+.box{
+    background-color: red;
+    width: 150px;
+    height: 150px;
+    margin: 20px;
+}
+
+
