@@ -1,0 +1,55 @@
+/*El orden de prioridad que toma el estilo en los documentos HTML es el siguiente_
+  1. El último código escrito.
+    - in-line
+    - Etiqueta html head in-block o in-file (lo que esté de último)
+  2. En estilo in-file (archivo css dedicado y aparte), de lo específico a lo general:
+    - Selector de id
+    - Selector de clase y sub clase
+    - Selector de etiqueta
+  
+  Se pueden escribir selectores combinados (etiquetas.clase#id o en otro orden)
+
+**Hay que corregir cosas en este enunciado**
+*/
+
+body{
+  background-color: hsl(0, 0, 0);
+}
+
+.especial{
+  background-color: white;
+  color: black;
+}
+
+.titular{
+  background-color: black;
+  color: white;
+}
+
+p{
+  color: whitesmoke;
+  background-color: red;
+}
+
+.mundo{
+  background-color: black;
+}
+
+#mundos{
+  background-color: blue;
+}
+
+#enunciado{
+  background-color: black;
+}
+
+h1#principal.especial{
+  background-color: aquamarine;
+  color: black;
+}
+
+.contenedor>p{
+background-color: red;
+color: black;
+font-weight: 900;
+}

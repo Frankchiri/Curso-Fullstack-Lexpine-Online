@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!--CSS IN BLOCK
+    El CSS en bloque se suele escribir en el head del documento html porque los navegadores cargan los index.html en orden descendente de izquierda a derecha y si se colocara el CSS al final, la página primero cargaría el html sin etilo y luego el estilo-->
+  <style>
+    /*Así se escriben los comentarios en CSS
+
+    - Al abrir la etiqueta style se comienza a escribir como si se estuviese en un documento aparte .css*/
+    body{
+      background-color: hsl(340, 100%, 98%, 0.5);
+      margin: 0;
+    }
+
+    p{
+      color: hsl(260, 100%, 30%);
+    }
+  </style>
+
+  <!--CSS IN FILE
+    Se enlaza el archivo HTML a otro archivo .css dedicado para el estilo. Es la forma mas recomendada y usada para dar estilo a un documento html
+    -->
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <!--CSS IN LINE
+
+    Se le colocan las propiedades de estilo directamente a cada etiqueta como un atributo.
+
+    Ejemplo:
+    -->
+
+    <p id="mundos" class="mundo" style="
+    color: hsl(240, 100%, 30%);
+    background-color: antiquewhite;
+    width: 150px;
+    text-align: center;
+    border: 1px solid black;
+    border-radius: 4px;
+    box-sizing: border-box;
+    padding: 10px;">
+    Hola Mundo</p>
+    <p>Otros párrafos</p>
+    <p>Otros párrafos</p>
+    <!-- los atributos de clase no pueden tener espacios y cuando se coloca uno es para asignar otra clase simulatanea o nueva-->
+    <p class="especial">Especial_1</p>
+    <p class="especial titular">Especial_2</p>
+    <p id="enunciado">Enunciado</p>
+    <h1 id="principal" class="especial">Múltiples selectores</h1>
+    <div class="contenedor">
+      <p>Contenido</p>
+    </div>
+    <!--
+    Ejercicios para practicar
+      Segun el siguiente HTML
+      <div class="contenedor">
+        <div class="card">
+          <h1>Titular</h1>
+          <p>Descripcion</p>
+        </div>
+        <div class="card">
+          <h1>Titular <span>Grandioso</span></h1>
+          <p>Descripcion</p>
+        </div>
+      </div>
+
+      Haz el selector para seleccionar el span que esta
+      dentro de la card.
+
+      Selecciona los titulares que estan dentro del div que
+      tiene la clase card que estan dentro de contenedor
+      
+      Selecciona todos los h1 dentro de la clase card
+
+      Selecciona los P y los H1 dentro de .contenedor
+      -->
+  </main>
+</body>
+</html>
