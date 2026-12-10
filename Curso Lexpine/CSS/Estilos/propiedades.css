@@ -1,0 +1,60 @@
+*{
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  /*
+  Reinicio básico (reset): el selector universal (*) aplica estas reglas a todos
+  los elementos HTML para quitar márgenes y rellenos por defecto, y unificar
+  cómo se calcula el tamaño de las cajas con box-sizing:
+  - content-box (por defecto): width y height miden solo el contenido; el padding
+    y el border se suman por fuera y aumentan el tamaño total de la caja.
+  - border-box: width y height incluyen contenido, padding y border; si aumentas
+    el padding o el border, el espacio del contenido se ajusta para mantener el
+    tamaño total asignado.
+  Nota: el margin siempre queda fuera de este cálculo y solo separa una caja de otra.
+  */
+}
+
+#ejemplo{
+  /*Color de fondo*/
+  background-color: brown;
+  /*Color de texto*/
+  color: aliceblue;
+  /*Tamaño de texto*/
+  font-size: 24px;
+  /*Grosor de la tipografía*/
+  font-weight: 900;
+  /*Tipo de tipografía*/
+  font-family: 'Courier New', Courier, monospace;
+  /*Espaciado entre letras*/
+  letter-spacing: 2px;
+  /*Bordes de la caja (Box Model)*/
+  border: 2px solid black;
+  /*
+  Un borde tiene distintas propiedades, que se pueden tratar tanto de forma individual como en conjunto. Las propiedades de un borde son:
+  - border-width: define el grosor del borde.
+  - border-style: define el estilo del borde (sólido, punteado, línea discontinua, etc.).
+  - border-color: define el color del borde.
+  - Si se coloca solo border, se pueden aplicar las tres propiedades al mismo tiempo.
+
+  Además, se puede definir el grosor de cada lado del borde de forma individual.
+  Cuando se especifican los lados, siempre se colocan en sentido horario:
+  - arriba, derecha, abajo, izquierda.
+  */
+  padding: 10px;
+  margin: 10px;
+  width: auto;
+}
+
+#ejemplo2{
+  font-size: 20px;
+  border: 2px solid black;
+  background-color: red;
+  color: yellow;
+  padding: 10px;
+  margin: 10px;
+  /*Los párrafos tienen margin por defecto arriba y abajo, pero no a los lados*/
+  width: 150px;
+  height: 50px;
+  text-align: center;
+}

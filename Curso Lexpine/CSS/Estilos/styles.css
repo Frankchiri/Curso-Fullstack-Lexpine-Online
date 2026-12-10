@@ -17,9 +17,11 @@ body{
 }
 
 .especial{
-  background-color: white;
+  background-color: white!important;
   color: black;
 }
+/* background-color: white!important;
+!important le da la prioridad máxima y absoluta a ese estilo*/
 
 .titular{
   background-color: black;
