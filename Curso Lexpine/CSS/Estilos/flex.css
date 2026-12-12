@@ -1,0 +1,53 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  display: flex;
+  /*
+    cuando se coloca así tal cual el valor flex, por defecto crea una fila sólo del elemento seleccionado
+  */
+
+  width: auto;
+  gap: 20px;
+  /*
+    Para manejar los ejes de una fila o columna, tenemos las siguientes propiedades:
+      1. justify_content: maneja el eje principal del elemento.
+      2. align-items: maneja el eje secundario del elemento.
+    Estas dos propiedades sólo funcionana cuando esta presente tambien la propiedad display, bien sea con el valor grid o flex.
+      Valores que podemos utilizar:
+      - start (inicio, suele ser arriba o a la izquierda)
+      - center (en el medio)
+      - end (al final, derecha o abajo)
+      - space-between (los elementos dentro de la fila o columna se tratan de alejar lo mas posible uno de los otros)
+      - space-around (los elementos dentro de la fila o columna se tratan de alejar lo mas posible uno de los otros pero tambien de los bordes)
+  */
+  justify-content: space-between;
+  background-color: antiquewhite;
+  padding: 10px 10px;
+}
+
+nav div {
+  display: flex;
+  gap: 20px;
+}
+
+p {
+  border: 1px solid black;
+  width: 60px;
+  text-align: center;
+  font-size: 10px;
+  border-radius: 5px;
+}
+
+header{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: aliceblue;
+  height: 80vh;
+  gap: 8px;
+}

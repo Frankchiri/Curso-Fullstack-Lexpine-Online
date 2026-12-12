@@ -20,6 +20,12 @@
   background-color: brown;
   /*Color de texto*/
   color: aliceblue;
+  /* Formas de escribir colores en CSS:
+    - Nombre del color: red, blue, green, etc.
+    - Hexadecimal:
+    - RGB: rgb(255, 150, 80)
+    - RBGA: rgba(255, 150, 80, 0.5)
+  */
   /*Tamaño de texto*/
   font-size: 24px;
   /*Grosor de la tipografía*/
@@ -42,8 +48,13 @@
   - arriba, derecha, abajo, izquierda.
   */
   padding: 10px;
-  margin: 10px;
-  width: auto;
+  margin: 12px;
+  width: 90vw;
+  height: 90vh;
+  max-width: 500px; /*ancho máximo que debe tener el elemento en pantalla*/
+  min-width: 100px; /*ancho mínimo que debe tener el elemento en pantalla*/
+  max-height: 400px; /* alto máximo que debe tener el elemento en pantalla*/
+  min-height: 100px; /* alto mínimo que debe tener el elemento en pantalla*/
 }
 
 #ejemplo2{
@@ -57,4 +68,15 @@
   width: 150px;
   height: 50px;
   text-align: center;
+}
+
+body{
+  /* Unidades de medida:
+    - px: Es la unidad de medida más utilizada en CSS
+    - em: Es una unidad relativa, que depende del tamaño de la fuente del elemento padre.
+    - rem: Es una unidad relativa, que depende del tamaño de la fuente del elemento raiz (html)
+    - %: Es una unidad relativa, que depende del tamaño del elemento padre.
+    - vw: Es una unidad relativa, que depende del tamaño del ancho de la ventana del navegador 25vw en lugar de %
+    - vh: Es una unidad relativa, que depende del tamaño del alto de la ventana del navegador y se expresa 25vh en lugar de %.
+    */
 }
