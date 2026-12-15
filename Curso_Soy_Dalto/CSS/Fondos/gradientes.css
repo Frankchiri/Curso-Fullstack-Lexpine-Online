@@ -1,0 +1,196 @@
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  background: #0f172a;
+}
+
+.box{
+  width: 400px;
+  height: auto;
+  min-height: 220px;
+  padding-bottom: 20px;
+  /*
+    linear-gradient(): crea un degradado (transición suave en línea recta) entre dos o más colores sin usar imágenes.
+    Utilidad: sirve para dar profundidad a fondos, crear capas semitransparentes que mejoren la lectura del texto
+    sobre otros colores o fotos, y estilizar botones o encabezados de forma ligera.
+    Variaciones principales:
+    - Dirección (por defecto va de arriba hacia abajo): puedes indicar "to right", "to top", "to bottom right"
+      o un ángulo exacto como "45deg" o "90deg". Ej: linear-gradient(90deg, black, transparent).
+    - Varios colores y posiciones (color stops): puedes usar 3 o más colores y decidir dónde empieza cada uno.
+      Ej: linear-gradient(to right, red 0%, yellow 50%, blue 100%).
+    - Otros tipos de degradado en CSS: radial-gradient() (circular desde un centro), conic-gradient() (en abanico/rueda)
+      y repeating-linear-gradient() (repite el patrón como rayas).
+  */
+  background: linear-gradient(hsl(0, 100%, 0%, 0.8), transparent);
+  background-color: #2563eb;
+  width: 100%;
+}
+
+h1{
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+p{
+  color: white;
+  font-size: 20px;
+  font-family: sans-serif;
+  margin: 10px;
+  padding: 5px;
+  text-align: justify;
+  border: 5px solid hsl(0, 100%, 0%, 0.5);
+  border-radius: 10px;
+}
+
+/* =========================================================
+   Ejemplos de casos de uso y variaciones de degradados CSS
+   ========================================================= */
+
+.galeria-gradientes {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.seccion-titulo {
+  color: #f8fafc;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 26px;
+}
+
+.tarjeta {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.tarjeta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #f8fafc;
+}
+
+.tarjeta-info .descripcion {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.tarjeta-info code {
+  background: #0f172a;
+  color: #93c5fd;
+  padding: 6px 10px;
+  border-radius: 6px;
+  width: fit-content;
+  font-size: 13px;
+}
+
+/* Caja visual dedicada para apreciar cada degradado sin interferencias */
+.muestra {
+  width: 100%;
+  height: 140px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+/* 1. Dirección por defecto (de arriba hacia abajo) */
+.gradiente-defecto {
+  background: linear-gradient(#1e3a8a, #38bdf8);
+}
+
+/* 2. Dirección horizontal con palabra clave */
+.gradiente-derecha {
+  background: linear-gradient(to right, #ff512f, #f09819);
+}
+
+/* 3. Dirección diagonal hacia la esquina inferior derecha */
+.gradiente-diagonal {
+  background: linear-gradient(to bottom right, #7c3aed, #ec4899);
+}
+
+/* 4. Dirección con ángulo exacto en grados */
+.gradiente-angulo {
+  background: linear-gradient(45deg, #0f766e, #2dd4bf);
+}
+
+/* 5. Varios colores con porcentajes exactos (color stops) */
+.gradiente-multicolor {
+  background: linear-gradient(to right, #ef4444 0%, #facc15 50%, #22c55e 100%);
+}
+
+/* 6. Corte seco: dos colores terminan y empiezan en el mismo porcentaje */
+.gradiente-corte-seco {
+  background: linear-gradient(90deg, #111827 50%, #f59e0b 50%);
+}
+
+/* 7. Caso de uso: oscurecer la parte baja sobre un color/imagen para leer mejor el texto */
+.gradiente-legibilidad {
+  background-color: #f97316;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+
+.texto-sobre-fondo {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 8. Caso de uso: botón estilizado con degradado */
+.gradiente-boton-contenedor {
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boton-gradiente {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.45);
+}
+
+/* 9. Degradado radial (circular desde el centro hacia afuera) */
+.gradiente-radial {
+  background: radial-gradient(circle, #fde047, #ea580c);
+}
+
+/* 10. Degradado cónico (en forma de abanico / rueda de color) */
+.gradiente-conico {
+  background: conic-gradient(#ef4444, #facc15, #22c55e, #3b82f6, #ef4444);
+}
+
+/* 11. Degradado repetitivo (patrón de rayas sin imágenes) */
+.gradiente-repetitivo {
+  background: repeating-linear-gradient(
+    45deg,
+    #1d4ed8,
+    #1d4ed8 15px,
+    #93c5fd 15px,
+    #93c5fd 30px
+  );
+}

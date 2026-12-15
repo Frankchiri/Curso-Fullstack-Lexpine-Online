@@ -1,20 +1,175 @@
-body{
-    background-color: hsl(240, 100%, 80%, 1);
-    margin: 0;
+body {
+  background-color: hsl(240, 100%, 80%, 1);
+  margin: 0;
 }
 
-.box{
-    width: 100%;
-    height: 200px;
-    margin: 0;
-    background-color: rgba(231, 91, 91, 1);
-    background-image: url(./luna-con-luces-neon-moradas-entre-las-nubes-y-el-espacio_2560x1440_xtrafondos.com.jpg);
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+.box {
+  width: 100%;
+  height: 200px;
+  overflow: auto;
+  /*
+        Esta propiedad (overflow) controla qué ocurre cuando el contenido de una caja supera el tamaño definido (ancho o alto) y se desborda.
+        Utilidad: evita que el texto u otros elementos se salgan de la caja y se superpongan sobre el contenido siguiente, o permite crear áreas desplazables dentro de un contenedor fijo. Puede aplicarse por eje con overflow-x y overflow-y, o pasando dos valores en overflow (horizontal vertical).
+        Valores posibles:
+        - visible (por defecto): el contenido sobrante no se recorta y se muestra por fuera de los bordes de la caja.
+        - hidden: recorta todo lo que sobresalga de la caja sin mostrar barras de desplazamiento (aunque permite desplazamiento programático con JavaScript).
+        - clip: igual que hidden recorta el contenido sobrante, pero prohíbe cualquier desplazamiento (incluso programático).
+        - scroll: recorta el contenido que sobresale y muestra siempre las barras de desplazamiento, aunque el contenido sí quepa en la caja.
+        - auto: recorta el contenido que sobresale y muestra barras de desplazamiento únicamente cuando el contenido realmente se desborda.
+    */
+  margin: 0;
+  background-color: rgba(231, 91, 91, 1);
+  background-image: url(./luna-con-luces-neon-moradas-entre-las-nubes-y-el-espacio_2560x1440_xtrafondos.com.jpg);
+  background-size: cover;
+  /*
+        Esta propiedad (background-size) hace que la imagen que se usa como fondo de la caja se adapte a la misma. Puede ser expresada en:
+        - Pixeles (px): Define un tamaño fijo y exacto para la imagen de fondo. Con un solo valor fija el ancho y ajusta el alto automáticamente para mantener la proporción; con dos valores (ancho alto) fuerza ambas medidas, aunque la imagen se deforme.
+        - Porcentajes (%): Ajusta el tamaño de la imagen en proporción al tamaño de la caja (contenedor). Con un solo valor define el ancho respecto al contenedor y calcula el alto automáticamente; con dos valores define ancho y alto respecto a la caja, pudiendo deformar la imagen.
+        - Cover: Escala la imagen manteniendo su proporción (sin deformarla) hasta cubrir por completo toda la caja sin dejar espacios vacíos; si las proporciones no coinciden, recorta las partes sobrantes de la imagen.
+        - Contain: Escala la imagen manteniendo su proporción (sin deformarla ni recortarla) para que quepa completa dentro de la caja, tanto a lo ancho como a lo alto. Si sobra espacio porque las proporciones difieren, queda visible el fondo o la imagen se repite (comportamiento por defecto de background-repeat).
+    */
+  background-position: center;
+  /*
+        Esta propiedad (background-position) define el punto inicial (horizontal y vertical) desde donde se coloca la imagen de fondo dentro de la caja.
+        Utilidad: sirve para encuadrar la parte más importante de una imagen (por ejemplo, al usar background-size: cover) o alinear una imagen que no ocupa todo el contenedor (con background-repeat: no-repeat). Por defecto vale 0% 0% (esquina superior izquierda).
+        Valores posibles:
+        - Palabras clave (top, bottom, left, right, center): con un solo valor (ej. center o top), el otro eje toma center automáticamente; con dos valores (ej. right bottom) se indican ambos ejes.
+        - Porcentajes (%): alinean ese porcentaje de la imagen con el mismo porcentaje del contenedor (0% 0% = esquina superior izquierda, 50% 50% = center, 100% 100% = esquina inferior derecha). Con un solo valor, el segundo es 50%.
+        - Unidades de longitud (px, em, rem, etc.): desplazan la esquina superior izquierda de la imagen esa distancia exacta desde el borde superior izquierdo de la caja (eje X primero, eje Y después). Acepta valores negativos para desplazarla hacia afuera. Con un solo valor, el segundo es 50%.
+        - Combinación de borde + desplazamiento (3 o 4 valores, ej. right 20px bottom 15px): permite medir la separación desde un borde distinto al izquierdo o superior.
+    */
+  background-attachment: fixed;
+  /*
+    Esta propiedad (background-attachment) determina si la imagen de fondo permanece fija o se desplaza al hacer scroll en la página o dentro de la propia caja.
+    Utilidad: sirve para crear efectos de fondo fijo (tipo parallax simple, donde el contenido pasa por encima de la imagen) o para controlar si el fondo acompaña o no al desplazamiento interno en contenedores con overflow: auto o scroll.
+    Valores posibles:
+      - scroll (por defecto): la imagen queda fija respecto a la caja; se mueve junto con ella cuando haces scroll en la página, pero no se mueve si haces scroll interno dentro de la propia caja.
+      - fixed: la imagen queda anclada respecto a la ventana del navegador (viewport); al hacer scroll, el contenido y la caja pasan por encima sin mover la imagen de fondo (además, en algunos valores como cover o porcentajes, el tamaño y posición pasan a tomar como referencia la ventana en lugar de la caja).
+      - local: la imagen queda fijada al contenido interno de la caja; si el contenedor tiene scroll interno (por ejemplo con overflow: auto), el fondo se desplaza junto con el contenido.
+  */
+
+  /*
+  Con la propiedad abreviada "background:" se pueden configurar en una sola línea las propiedades de fondo (image, position, size, repeat, attachment, color, origin y clip).
+    Ejemplo:
+      background: url(./luna-con-luces-neon-moradas-entre-las-nubes-y-el-espacio_2560x1440_xtrafondos.com.jpg) center / contain no-repeat fixed rgba(231, 91, 91, 1);
+
+      Reglas clave:
+      - Si se indica un size, debe ir precedido por position y una barra "/" (position / size).
+      - El resto de valores (como no-repeat, fixed o el color) pueden ir en cualquier orden.
+      - Cualquier subpropiedad que se omita se reinicia a su valor por defecto (por ejemplo, repeat).
+  */
 }
 
-p{
-    color: white;
-    margin: 0;
+p {
+  color: white;
+  margin: 0;
+}
+
+.bg-size-demos,
+.bg-position-demos {
+  max-width: 700px;
+  margin: 32px auto;
+  padding: 16px;
+  font-family: sans-serif;
+}
+
+.bg-size-demos h2,
+.bg-size-demos h3,
+.bg-position-demos h2,
+.bg-position-demos h3 {
+  color: #111;
+  margin: 16px 0 6px;
+}
+
+.demo-item {
+  margin-bottom: 24px;
+}
+
+.demo-desc {
+  color: #222;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.demo-box {
+  width: 100%;
+  height: 220px;
+  border: 3px solid #222;
+  background-color: rgba(231, 91, 91, 1);
+  background-image: url(./luna-con-luces-neon-moradas-entre-las-nubes-y-el-espacio_2560x1440_xtrafondos.com.jpg);
+}
+
+.bg-px-uno {
+  background-size: 200px;
+}
+
+.bg-px-dos {
+  background-size: 200px 100px;
+}
+
+.bg-pct-uno {
+  background-size: 50%;
+}
+
+.bg-pct-dos {
+  background-size: 100% 100%;
+}
+
+.bg-cover {
+  background-size: cover;
+}
+
+.bg-contain {
+  background-size: contain;
+}
+
+.bg-contain-norepeat {
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.demo-box-pos {
+  width: 100%;
+  height: 220px;
+  border: 3px solid #222;
+  background-color: rgba(231, 91, 91, 1);
+  background-image: url(./luna-con-luces-neon-moradas-entre-las-nubes-y-el-espacio_2560x1440_xtrafondos.com.jpg);
+  background-size: 220px;
+  background-repeat: no-repeat;
+}
+
+.pos-left-top {
+  background-position: left top;
+}
+
+.pos-center {
+  background-position: center;
+}
+
+.pos-right-bottom {
+  background-position: right bottom;
+}
+
+.pos-pct {
+  background-position: 25% 75%;
+}
+
+.pos-px-pos {
+  background-position: 40px 20px;
+}
+
+.pos-px-neg {
+  background-position: -40px -20px;
+}
+
+.pos-4-valores {
+  background-position: right 20px bottom 15px;
+}
+
+.pos-cover-top {
+  background-position: top;
+}
+
+.pos-cover-bottom {
+  background-position: bottom;
 }

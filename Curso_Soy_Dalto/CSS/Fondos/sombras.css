@@ -1,0 +1,125 @@
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row; /* Dirección de los hijos flex: en fila horizontal de izquierda a derecha. Sintaxis: row | row-reverse | column | column-reverse. Útil para alinear las 3 tarjetas una al lado de la otra. */
+  flex-wrap: wrap; /* Permite que los elementos bajen a una nueva línea si no caben en el ancho disponible. Sintaxis: nowrap | wrap | wrap-reverse. Evita que las tarjetas se aplasten o generen scroll horizontal en pantallas pequeñas. */
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* Espacio uniforme entre elementos hijos dentro de flex o grid. Sintaxis: <espacio> o <fila> <columna>. Aquí da aire entre tarjetas para que las sombras de colores no se pisen. */
+  padding: 32px; /* Relleno interno del body respecto a los bordes de la ventana. Sintaxis: 1 a 4 medidas (ej. 32px). Evita que las sombras queden pegadas o cortadas contra el borde del viewport. */
+  background: linear-gradient(hsl(180, 50%, 30%), transparent);
+}
+div{
+  width: 200px;
+  height: 350px;
+  background: linear-gradient(hsl(0, 50%, 90%) 20%, hsl(0, 30%, 95%, 0.2));
+  box-shadow: 10px 10px 30px -20px hsl(0, 0%, 0%, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  }
+
+h1{
+  color: hsl(0, 35%, 22.50%);
+  text-shadow: 0 0 35px hsl(0, 60%, 40%);
+}
+
+/* Selector múltiple (separado por coma): aplica exactamente las mismas reglas a dos o más clases sin repetir código. */
+.sombra-lados,
+.sombra-gradiente {
+  justify-content: flex-start; /* Alinea los hijos al inicio del eje principal (arriba, ya que heredan flex-direction: column de div). Sintaxis: flex-start | center | flex-end | space-between. */
+  gap: 16px; /* Separa verticalmente el <h2> y el <p> dentro de la tarjeta sin tener que poner margin en cada uno. */
+  text-align: center; /* Alineación horizontal del texto interno. Sintaxis: left | center | right | justify. Útil para centrar títulos y párrafos en tarjetas. */
+  font-family: sans-serif; /* Define la familia tipográfica; sans-serif usa una letra limpia sin remates para mejor lectura en pantalla. */
+}
+
+/* Selector descendiente (.clase etiqueta): apunta solo a los <h2> que están dentro de esas dos tarjetas. */
+.sombra-lados h2,
+.sombra-gradiente h2 {
+  font-size: 20px; /* Tamaño de la letra. Sintaxis: medida en px, rem, em, etc. Destaca el subtítulo sobre el párrafo. */
+  color: hsl(0, 35%, 22.5%); /* Color del texto usando hsl(tono 0-360, saturación %, luminosidad %). */
+}
+
+/* Selector descendiente: da estilo únicamente a los <p> dentro de .sombra-lados y .sombra-gradiente. */
+.sombra-lados p,
+.sombra-gradiente p {
+  font-size: 14px; /* Tamaño de letra más pequeño para el texto descriptivo de la tarjeta. */
+  line-height: 1.4; /* Interlineado o altura de cada línea de texto. Sintaxis: número sin unidad (multiplica al font-size; aquí 1.4 x 14px). Mejora la legibilidad cuando el texto ocupa varias líneas. */
+  color: hsl(0, 20%, 25%); /* Tono oscuro suave en formato hsl() para mantener buen contraste sobre el fondo claro. */
+}
+
+/* Ejemplo 1: un color distinto en cada lado con múltiples box-shadow */
+.sombra-lados {
+  /*
+    box-shadow múltiple: permite apilar varias sombras sobre una misma caja separándolas con coma (,).
+    Sintaxis por cada sombra: <eje-X> <eje-Y> <desenfoque/blur> <expansión/spread> <color>;
+    - Eje X negativo (-12px) empuja a la izquierda; positivo (12px) a la derecha.
+    - Eje Y negativo (-12px) empuja arriba; positivo (12px) abajo.
+    - Spread negativo (-4px) encoge ligeramente cada sombra para que un color no invada los otros lados.
+    - El cuarto valor de rgba(..., 0.5) fija la opacidad/transparencia al 50 %.
+  */
+  box-shadow:
+    -12px 0 24px -4px rgba(255, 0, 128, 0.75),
+    12px 0 24px -4px rgba(0, 229, 255, 0.75),
+    0 -12px 24px -4px rgba(250, 204, 21, 0.75),
+    0  12px 24px -4px rgba(124, 58, 237, 0.75);
+}
+
+/* Ejemplo 2: sombra degradada real con ::before + linear-gradient + filter: blur() */
+.sombra-gradiente {
+  position: relative; /* Mantiene la tarjeta en su lugar normal, pero la convierte en referencia ("ancla") para ubicar su ::before con position: absolute. */
+  background: linear-gradient(hsl(0, 50%, 92%) 20%, hsl(0, 30%, 96%)); /* Fondo opaco (sin transparencia) para que el degradado de sombra detrás no se filtre a través del centro de la tarjeta. */
+  box-shadow: none; /* Anula la sombra gris heredada de la regla general div, dejando solo la sombra degradada de ::before. */
+}
+
+/* ::before es un pseudoelemento: crea una caja virtual dentro del elemento al inicio sin agregar etiquetas extra en el HTML. */
+.sombra-gradiente::before {
+  content: ""; /* Propiedad obligatoria en ::before y ::after; aunque vaya vacía (""), sin ella el navegador no dibuja el pseudoelemento. */
+  position: absolute; /* Saca la caja virtual del flujo normal y la posiciona exactamente respecto a la tarjeta padre (position: relative). */
+  inset: -4px; /* Atajo de top, right, bottom y left a la vez (equivale a -4px en los 4 lados). Valores negativos hacen la caja 4px más grande alrededor para que el brillo sobresalga por los bordes. */
+  z-index: -1; /* Controla el orden de capas en profundidad (eje Z). Sintaxis: número entero; -1 envía esta capa detrás de la tarjeta para que actúe como sombra. */
+  border-radius: inherit; /* Hereda automáticamente el mismo redondeado de esquinas (10px) del padre, haciendo que la sombra siga la forma curva. */
+  background: linear-gradient(45deg, #ff0080, #facc15, #00e5ff); /* Dibuja el degradado diagonal multicolor (a 45 grados) que servirá como base de la sombra. */
+  filter: blur(22px); /* Aplica desenfoque gaussiano al elemento completo. Sintaxis: blur(<radio en px>). Transforma el rectángulo de gradiente en un resplandor o sombra suave tipo neón. */
+}
+
+/* Ejemplo 3: sombra solo sobre la silueta de un PNG transparente usando filter: drop-shadow() */
+.sombra-png {
+  justify-content: flex-start; /* Alinea el contenido desde arriba dentro de la tarjeta (hereda flex-direction: column de div). */
+  gap: 14px; /* Espacio vertical uniforme entre el título, la descripción y la imagen PNG. */
+  text-align: center; /* Centra horizontalmente el título y el párrafo. */
+  font-family: sans-serif; /* Tipografía limpia sin remates para coherencia visual con las otras tarjetas. */
+}
+
+.sombra-png h2 {
+  font-size: 20px; /* Tamaño del subtítulo de la tarjeta. */
+  color: hsl(0, 35%, 22.5%); /* Mismo tono oscuro que los demás encabezados. */
+}
+
+.sombra-png p {
+  font-size: 14px; /* Tamaño legible para la descripción. */
+  line-height: 1.4; /* Interlineado cómodo para varias líneas de texto. */
+  color: hsl(0, 20%, 25%); /* Contraste suave sobre el fondo claro de la tarjeta. */
+}
+
+.logo-png {
+  width: 100%; /* Ajusta la imagen al ancho disponible dentro de la tarjeta sin desbordarla. */
+  height: auto; /* Mantiene la proporción original de la imagen para no deformar las letras. */
+  margin: auto 0; /* Centra verticalmente la imagen en el espacio libre inferior de la tarjeta flex. */
+  /*
+    filter: drop-shadow(): proyecta una sombra siguiendo únicamente los píxeles visibles (la forma real de las letras)
+    en imágenes PNG o SVG con fondo transparente, en vez de sombrear la caja rectangular como hace box-shadow.
+    Sintaxis: filter: drop-shadow(<eje-X> <eje-Y> <desenfoque/blur> <color>);
+    Nota: igual que text-shadow, NO acepta cuarto valor numérico de expansión (spread) ni inset.
+    Utilidad: ideal para logos, iconos, letras recortadas o stickers sin fondo.
+  */
+  filter: drop-shadow(6px 8px 6px rgba(0, 0, 0, 0.55));
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gradientes/Degradados de Color</title>
+    <link rel="stylesheet" href="./gradientes.css?v=2" />
+  </head>
+  <body>
+    <div class="box">
+      <h1>TITULO</h1>
+      <p>
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Voluptatum
+        dolore, molestiae magni corporis excepturi eum at laborum assumenda
+        ducimus perspiciatis quisquam quaerat laudantium quos molestias possimus
+        quam, a culpa magnam?
+      </p>
+    </div>
+
+    <section class="galeria-gradientes">
+      <h2 class="seccion-titulo">Ejemplos de linear-gradient y sus variaciones</h2>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>1. Por defecto (arriba hacia abajo)</h3>
+          <span class="descripcion">Sin indicar dirección, el color fluye verticalmente de arriba hacia abajo.</span>
+          <code>linear-gradient(#1e3a8a, #38bdf8)</code>
+        </div>
+        <div class="muestra gradiente-defecto"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>2. Dirección con palabra clave (to right)</h3>
+          <span class="descripcion">El degradado avanza de izquierda a derecha usando <strong>to right</strong>.</span>
+          <code>linear-gradient(to right, #ff512f, #f09819)</code>
+        </div>
+        <div class="muestra gradiente-derecha"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>3. Dirección diagonal (to bottom right)</h3>
+          <span class="descripcion">Va desde la esquina superior izquierda hasta la inferior derecha.</span>
+          <code>linear-gradient(to bottom right, #7c3aed, #ec4899)</code>
+        </div>
+        <div class="muestra gradiente-diagonal"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>4. Dirección con ángulo exacto (45deg)</h3>
+          <span class="descripcion">Permite inclinar el degradado con precisión usando grados.</span>
+          <code>linear-gradient(45deg, #0f766e, #2dd4bf)</code>
+        </div>
+        <div class="muestra gradiente-angulo"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>5. Varios colores y posiciones (color stops)</h3>
+          <span class="descripcion">Combina 3 o más colores y controla en qué porcentaje aparece cada uno.</span>
+          <code>linear-gradient(to right, #ef4444 0%, #facc15 50%, #22c55e 100%)</code>
+        </div>
+        <div class="muestra gradiente-multicolor"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>6. Corte seco sin difuminado (50% / 50%)</h3>
+          <span class="descripcion">Al terminar un color y empezar el siguiente en el mismo porcentaje, se crea una división nítida.</span>
+          <code>linear-gradient(90deg, #111827 50%, #f59e0b 50%)</code>
+        </div>
+        <div class="muestra gradiente-corte-seco"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>7. Caso de uso: capa semitransparente para legibilidad</h3>
+          <span class="descripcion">Oscurece la parte inferior sobre un fondo brillante para que el texto blanco se lea con claridad.</span>
+          <code>linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent)</code>
+        </div>
+        <div class="muestra gradiente-legibilidad">
+          <span class="texto-sobre-fondo">Texto legible gracias a la capa oscura inferior</span>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>8. Caso de uso: botón llamativo con degradado</h3>
+          <span class="descripcion">Muy usado en botones de llamada a la acción para darles volumen y atractivo visual.</span>
+          <code>linear-gradient(135deg, #6366f1, #ec4899)</code>
+        </div>
+        <div class="muestra gradiente-boton-contenedor">
+          <button class="boton-gradiente" type="button">Botón con gradiente</button>
+        </div>
+      </article>
+
+      <h2 class="seccion-titulo">Otras familias de degradados en CSS</h2>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>9. Degradado radial (desde el centro)</h3>
+          <span class="descripcion">Se expande en forma circular desde el centro hacia los bordes.</span>
+          <code>radial-gradient(circle, #fde047, #ea580c)</code>
+        </div>
+        <div class="muestra gradiente-radial"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>10. Degradado cónico (en abanico / rueda)</h3>
+          <span class="descripcion">Los colores giran alrededor de un punto central como las agujas del reloj.</span>
+          <code>conic-gradient(#ef4444, #facc15, #22c55e, #3b82f6, #ef4444)</code>
+        </div>
+        <div class="muestra gradiente-conico"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-info">
+          <h3>11. Degradado repetitivo (patrón de rayas)</h3>
+          <span class="descripcion">Repite un bloque pequeño de colores en diagonal para crear texturas sin imágenes.</span>
+          <code>repeating-linear-gradient(45deg, #1d4ed8, #1d4ed8 15px, #93c5fd 15px, #93c5fd 30px)</code>
+        </div>
+        <div class="muestra gradiente-repetitivo"></div>
+      </article>
+    </section>
+  </body>
+</html>

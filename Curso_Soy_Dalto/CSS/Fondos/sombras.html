@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sombras</title>
+    <link rel="stylesheet" href="./sombras.css?v=3" />
+  </head>
+  <body>
+    <div>
+      <h1>Titulo</h1>
+    </div>
+
+    <div class="sombra-lados">
+      <h2>Color por lado</h2>
+      <p>4 sombras en box-shadow separadas por coma (izq, der, arriba y abajo).</p>
+    </div>
+
+    <div class="sombra-gradiente">
+      <h2>Sombra gradiente</h2>
+      <p>Pseudoelemento ::before detrás con linear-gradient y filter: blur().</p>
+    </div>
+
+    <div class="sombra-png">
+      <h2>Drop Shadow PNG</h2>
+      <p>La sombra sigue solo la silueta de las letras transparentes y no el borde rectangular de la imagen.</p>
+      <img src="./logo-letras.png" alt="Logo de letras CSS con fondo transparente" class="logo-png" />
+    </div>
+  </body>
+</html>
