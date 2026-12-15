@@ -1,10 +1,10 @@
-*{
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-nav{
+nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -15,37 +15,62 @@ nav{
   padding: 10px;
 }
 
-section{
+section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   padding: 10px;
 }
 
-img{
+img {
   width: 100px;
 }
 
-section>div{
-display: flex;
-flex-direction: column;
-gap: 5px;
-border: 2px solid hsl(240, 80%, 20%, 0.4);
-border-radius: 10px 35px 10px 35px;
-padding: 15px;
-background: linear-gradient(to bottom right, hsl(220, 100%, 95%), transparent);
+section > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border: 2px solid hsl(240, 80%, 20%, 0.4);
+  border-radius: 10px 35px 10px 35px;
+  padding: 15px;
+  background: linear-gradient(
+    to bottom right,
+    hsl(220, 100%, 95%),
+    transparent
+  );
 }
 
-#Titular{
+#Titular {
   margin-bottom: 15px;
 }
 
-nav>div{
+nav > div {
   display: flex;
   gap: 5px;
 }
 
-h1{
+h1 {
   text-align: center;
 }
 
+div > button {
+  display: flex;
+  justify-content: center;
+  width: 35%;
+  background: linear-gradient(to bottom right, hsl(180, 80%, 30%), transparent);
+  color: hsl(60, 20%, 10%);
+  box-shadow: 0 0 5px black;
+  border: none;
+  border-radius: 10px;
+}
+
+.botones {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+img {
+  border-radius: 100%;
+}
