@@ -4,21 +4,39 @@
   padding: 0;
 }
 
+main {
+  height: 100vh;
+  background: linear-gradient(hsl(240, 0%, 0%, 0.9), transparent), url("./actores-de-red-notice_2560x1440_xtrafondos.com.jpg") top / 100% fixed no-repeat;
+  height: 100vh;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 35px;
-  background-color: hsl(240, 80%, 30%);
   color: white;
   height: 5vh;
   padding: 10px;
+  text-shadow: 0 0 6px hsl(60, 100%, 90%);
+}
+
+code  {
+  font-size: 40px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+h2  {
+  font-size: 45px;
+  color: white;
+  margin-bottom: 20px;
 }
 
 section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 25px 20px;
   padding: 10px;
 }
 
@@ -29,24 +47,22 @@ img {
 section > div {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  border: 2px solid hsl(240, 80%, 20%, 0.4);
-  border-radius: 10px 35px 10px 35px;
+  gap: 10px;
   padding: 15px;
-  background: linear-gradient(
-    to bottom right,
-    hsl(220, 100%, 95%),
-    transparent
-  );
+  background: linear-gradient(to bottom right, white, hsl(240, 100%, 97%, 1));
+  height: 24vh;
 }
 
 #Titular {
-  margin-bottom: 15px;
+  margin-bottom: 40px;
+  color: white;
+  text-shadow: 0 0 3px hsl(60, 100%, 90%);
+  font-size: 30px;
 }
 
 nav > div {
   display: flex;
-  gap: 5px;
+  gap: 10px;
 }
 
 h1 {
@@ -56,12 +72,14 @@ h1 {
 div > button {
   display: flex;
   justify-content: center;
+  align-items: center;
   width: 35%;
   background: linear-gradient(to bottom right, hsl(180, 80%, 30%), transparent);
-  color: hsl(60, 20%, 10%);
-  box-shadow: 0 0 5px black;
+  color: hsl(60, 20%, 5%);
+  box-shadow: 0 0 5px -2px black;
   border: none;
   border-radius: 10px;
+  height: 20px;
 }
 
 .botones {
@@ -73,4 +91,41 @@ div > button {
 
 img {
   border-radius: 100%;
+  box-shadow: 0 0 20px -5px white;
+}
+
+section > div > p {
+  text-align: justify;
+  color: black;
+  text-shadow: 0 0 10px white;
+}
+
+.tituloimg {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+section > div > div > h3 {
+  font-size: 40px;
+  text-shadow: 0 0 5px hsl(240, 100%, 90%);
+  color: hsl(240, 100%, 12%);
+}
+
+.primerbloquetags {
+  border-left: 10px solid hsl(240, 100%, 35%);
+  border-radius: 20px 60px 20px 60px;
+}
+
+.secondbloquetags {
+  border-left: 10px solid hsl(240, 100%, 35%);
+  border-radius: 20px 60px 20px 60px;
+}
+
+#text-first-tag {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: justify;
 }

@@ -1,0 +1,52 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  color: #eee;
+}
+
+body {
+  background-color: #222;
+}
+
+h2 {
+  text-align: center;
+  padding: 20px;
+  text-transform: uppercase;
+  font-weight: 100;
+  font-size: 20px;
+
+}
+
+form {
+  background-color: transparent;
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+  box-shadow: 0 0 40px -16px rgba(157, 157, 157, 0.4);
+  border-radius: 10px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 6px 12px;
+  background-color: transparent;
+  border: none;
+  border: 1px solid #666;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 0 15px #0001;
+  color: #eee;
+}
+
+textarea {
+  min-width: 100%;
+  resize: none;
+  min-height: 100px;
+  max-height: 200px;
+  font-family: sans-serif;
+}
+
+.form_input {
+  padding: 10px 20px;
+}
