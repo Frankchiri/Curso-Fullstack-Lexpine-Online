@@ -1,0 +1,46 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: 20px;
+}
+
+.cuadrado {
+  width: 100px;
+  height: 100px;
+  background-color: bisque;
+  animation: movimiento 5s;
+}
+
+@keyframes movimiento {
+  0% {
+    position: relative;
+    top: 0;
+    left: 0; /* position: define cómo se posiciona un elemento en el documento y qué referencia usa.
+    Con cualquier valor distinto de static (elemento "posicionado"), se habilitan:
+      - top, right, bottom, left (desplazamiento): indican la distancia desde cada borde de su referencia (su posición original en relative, su ancestro en absolute, la ventana en fixed o el umbral en sticky). Ej.: top: 20px lo separa 20px del borde superior (lo baja). Aceptan px, %, valores negativos y el atajo inset.
+        Utilidad: ubicar piezas con precisión en esquinas/bordes, cubrir toda un área (inset: 0) o hacer ajustes finos de posición.
+      - z-index (profundidad / capas): define qué elemento queda encima o debajo al superponerse. Acepta enteros (positivos, 0 o negativos): a mayor número, más al frente (ej.: 10 tapa a 2). Nota: también funciona en hijos de flex/grid, y siempre dentro de su contexto de apilamiento.
+        Utilidad: garantizar que menús desplegables, ventanas emergentes (modales), alertas o barras fijas queden siempre encima del resto del contenido.
+    Valores posibles:
+      - static (por defecto): sigue el flujo normal del documento; ignora top, right, bottom, left y z-index.
+        Utilidad: comportamiento normal del contenido (textos, bloques) y para desactivar/resetear un posicionamiento previo en diseño adaptable (responsive).
+      - relative: conserva su espacio físico en el flujo normal y se desplaza respecto a su posición original. Sirve como referencia para hijos con absolute.
+        Utilidad: actuar como contenedor de referencia para elementos absolute (ej.: una tarjeta con etiqueta de oferta), hacer pequeños ajustes visuales sin mover a los vecinos o activar z-index sin sacar el elemento del flujo.
+        En animaciones (como @keyframes movimiento): habilita top y left para mover el elemento desde su punto de partida (0, 0) hasta el destino (250px, 250px) sin desplazar ni desacomodar a los demás elementos de la página, ya que su espacio original permanece reservado. (Nota de rendimiento: para proyectos reales suele preferirse transform: translate(), que logra el mismo movimiento de forma más fluida porque no obliga al navegador a recalcular el diseño en cada fotograma).
+      - absolute: sale del flujo normal (no conserva espacio y puede superponerse a otros elementos). Se posiciona respecto a su ancestro posicionado más cercano (con position distinto de static) o, si no hay ninguno, respecto al documento.
+        Utilidad: colocar elementos flotantes ligados a un componente: insignias ("Nuevo", "-20%"), botones de cerrar ("X"), íconos dentro de un input, tooltips (globos de ayuda) o submenús desplegables.
+      - fixed: sale del flujo normal (no conserva espacio) y queda fijo respecto a la ventana visible (viewport), sin moverse al hacer scroll.
+        Utilidad: elementos siempre a la vista al navegar: barras de menú fijas, botones flotantes de WhatsApp/chat o "volver arriba", avisos de cookies y fondos oscuros de modales.
+      - sticky: híbrido entre relative y fixed. Conserva su espacio físico y se desplaza con el scroll hasta alcanzar un umbral (ej. top: 0), donde queda fijo dentro de los límites de su contenedor padre.
+        Utilidad: encabezados de tablas largas, índices o barras laterales de filtros que acompañan la lectura solo mientras estás dentro de esa sección. */
+  }
+  100% {
+    position: relative;
+    top: 250px;
+    left: 250px;
+  }
+}
